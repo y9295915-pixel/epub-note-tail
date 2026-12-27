@@ -80,7 +80,7 @@ def convert(src, dest):
                 uid = "end-"+str(count)
                 note.set("id",uid)
                 note.set(E,"endnote")
-                note.set("role","doc-endnote")
+                note.attrib.pop("role", None)
                 for a in note.iter(X+"a"):
                     if a.get("href","").startswith("#"):
                         a.set("href",path[5:]+a.get("href"))

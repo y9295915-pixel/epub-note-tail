@@ -53,6 +53,8 @@ class Tests(unittest.TestCase):
                 link = ch.find(".//"+X+"a")
                 self.assertEqual(link.get("href"),PAGE+f"#end-{i}")
                 note = page.find(f'.//*[@id="end-{i}"]')
+                self.assertEqual(note.get(E),"endnote")
+                self.assertNotIn("role",note.attrib)
                 self.assertEqual(note.find(".//"+X+"a").get("href"),path+"#"+link.get("id"))
 
     def test_multiple_references(self):
